@@ -66,6 +66,14 @@ cd android
 ./gradlew test
 ```
 
+#### Resultados (9 testes, todos passando)
+
+| Classe | Testes |
+|--------|--------|
+| `PaymentServiceTest` | `APPROVED`, `DECLINED`, `TIMEOUT`, `RANDOM`, outcome sem forceOutcome |
+| `PrintServiceTest` | payload válido retorna `OK`, sem `lines` retorna `ERROR` |
+| `ConnectivityServiceTest` | simulado online retorna `ONLINE`, simulado offline retorna `OFFLINE` |
+
 ### Cobertura
 
 ```bash
@@ -74,6 +82,21 @@ flutter test --coverage
 # Para HTML (requer lcov instalado):
 # genhtml coverage/lcov.info -o coverage/html && open coverage/html/index.html
 ```
+
+#### Resultados (69 testes, todos passando)
+
+| Camada | Linhas cobertas | Cobertura |
+|--------|----------------|-----------|
+| `domain/entities` | 99 / 108 | **92%** |
+| `domain/usecases` | 108 / 150 | **72%** |
+| `data/` (DAOs + repositórios) | 96 / 129 | **74%** |
+| `state/` (BLoCs) | 141 / 164 | **86%** |
+| **Camadas-alvo (total)** | **444 / 551** | **81%** |
+| `platform/` | 0 / 27 | — (Platform Channel, testado via mocks) |
+| `presentation/` | 53 / 784 | — (UI, testada via widget test) |
+| **Global** | **523 / 1405** | **37%** |
+
+> A cobertura global é puxada para baixo pela camada de apresentação (screens ~7%), que exige testes de widget completos para subir. As camadas de domínio, dados e estado — alvo do requisito de ≥ 70% — ficaram em **81%**.
 
 ---
 

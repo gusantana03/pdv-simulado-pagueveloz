@@ -18,7 +18,7 @@ public class ConnectivityService {
         this.simulatedState = null;
     }
 
-    ConnectivityService(boolean online) {
+    public ConnectivityService(boolean online) {
         this.context = null;
         this.simulatedState = online;
     }
