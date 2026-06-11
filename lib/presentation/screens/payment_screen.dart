@@ -58,8 +58,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     super.dispose();
   }
 
-  void _newOrder() {
-    context.read<CartBloc>().add(CartCleared());
+  void _goToCatalog() {
     Navigator.of(context).popUntil((route) => route.isFirst);
   }
 
@@ -67,18 +66,31 @@ class _PaymentScreenState extends State<PaymentScreen> {
   Widget build(BuildContext context) {
     return BlocProvider.value(
       value: _bloc,
-      child: Scaffold(
-        appBar: AppBar(title: const Text('Pagamento')),
-        body: BlocBuilder<OrderBloc, OrderState>(
-          builder: (context, state) {
-            if (state is OrderProcessing) return _Processing();
-            if (state is OrderPaid) return _Result.paid(state.order, _newOrder);
-            if (state is OrderDeclined) return _Result.declined(state.order, () => Navigator.pop(context));
-            if (state is OrderPending) return _Result.pending(state.order, _newOrder);
-            if (state is OrderError) return _ErrorView(state.message);
-            return const SizedBox.shrink();
-          },
-        ),
+      child: BlocConsumer<OrderBloc, OrderState>(
+        listenWhen: (_, state) => state is OrderPaid || state is OrderPending,
+        listener: (context, _) => context.read<CartBloc>().add(CartCleared()),
+        builder: (context, state) {
+          return PopScope(
+            // Só permite pop nativo quando DECLINED (volta ao carrinho com itens intactos).
+            // Durante OrderProcessing o back é bloqueado para evitar pedido órfão no DB.
+            canPop: state is OrderDeclined,
+            onPopInvokedWithResult: (didPop, _) {
+              if (didPop || state is OrderProcessing) return;
+              _goToCatalog();
+            },
+            child: Scaffold(
+              appBar: AppBar(title: const Text('Pagamento')),
+              body: switch (state) {
+                OrderProcessing() => _Processing(),
+                OrderPaid()      => _Result.paid(state.order, _goToCatalog),
+                OrderDeclined()  => _Result.declined(state.order, () => Navigator.of(context).pop()),
+                OrderPending()   => _Result.pending(state.order, _goToCatalog),
+                OrderError()     => _ErrorView(state.message),
+                _                => const SizedBox.shrink(),
+              },
+            ),
+          );
+        },
       ),
     );
   }
@@ -270,7 +282,7 @@ class _ErrorView extends StatelessWidget {
             Text(message, textAlign: TextAlign.center, style: const TextStyle(color: Colors.grey)),
             const SizedBox(height: 24),
             FilledButton(
-              onPressed: () => Navigator.pop(context),
+              onPressed: () => Navigator.of(context).popUntil((route) => route.isFirst),
               child: const Text('Voltar'),
             ),
           ],
