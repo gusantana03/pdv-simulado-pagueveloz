@@ -1,0 +1,10 @@
+[
+  { "id": "p1", "name": "Café Espresso",      "price_cents": 500  },
+  { "id": "p2", "name": "Cappuccino",          "price_cents": 800  },
+  { "id": "p3", "name": "Suco de Laranja",     "price_cents": 700  },
+  { "id": "p4", "name": "Pão de Queijo",       "price_cents": 350  },
+  { "id": "p5", "name": "Coxinha",             "price_cents": 450  },
+  { "id": "p6", "name": "Água Mineral",        "price_cents": 300  },
+  { "id": "p7", "name": "Refrigerante Lata",   "price_cents": 600  },
+  { "id": "p8", "name": "Sanduíche Natural",   "price_cents": 1200 }
+]
