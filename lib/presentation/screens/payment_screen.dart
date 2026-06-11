@@ -84,7 +84,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 }
 
-// Tela exibida enquanto o pagamento está sendo processado.
 class _Processing extends StatelessWidget {
   @override
   Widget build(BuildContext context) {

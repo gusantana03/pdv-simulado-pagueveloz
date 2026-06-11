@@ -60,13 +60,13 @@ void main() {
       expect(order.totalCents, 900);
     });
 
-    test('new order starts as PENDING', () {
+    test('new order starts as DRAFT', () {
       final order = Order.create(
         id: 'o5',
         items: [const CartItem(product: coffee, quantity: 1)],
       );
 
-      expect(order.status, OrderStatus.pending);
+      expect(order.status, OrderStatus.draft);
       expect(order.paymentMethod, isNull);
       expect(order.paymentAuthCode, isNull);
     });

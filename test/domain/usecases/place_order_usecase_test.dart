@@ -41,7 +41,7 @@ void main() {
     expect(order.subtotalCents, 1000);
     expect(order.serviceFeeCents, 100);
     expect(order.totalCents, 1100);
-    expect(order.status, OrderStatus.pending);
+    expect(order.status, OrderStatus.draft);
     verify(() => mockOrders.save(any())).called(1);
   });
 

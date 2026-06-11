@@ -58,7 +58,7 @@ void main() {
       discountCents: 0,
     );
 
-    expect(order.status, OrderStatus.pending);
+    expect(order.status, OrderStatus.draft);
     expect(order.subtotalCents, 1000); // 2 × 500
     expect(order.serviceFeeCents, 100); // 10%
     expect(order.totalCents, 1100);

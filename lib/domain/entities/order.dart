@@ -52,7 +52,7 @@ class Order extends Equatable {
       serviceFeeCents: fee,
       discountCents: discountCents,
       totalCents: total,
-      status: OrderStatus.pending,
+      status: OrderStatus.draft,
       createdAt: DateTime.now(),
     );
   }

@@ -42,6 +42,8 @@ flutter build apk --debug
 # APK gerado em: build/app/outputs/flutter-apk/app-debug.apk
 ```
 
+> O APK (~156 MB) excede o limite de 100 MB do GitHub e por isso não está incluído no repositório. Gere-o localmente com o comando acima.
+
 ---
 
 ## Como testar

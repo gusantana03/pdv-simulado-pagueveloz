@@ -48,8 +48,8 @@ void main() {
     await dao.insert(buildOrder(id: 'o1'));
     await dao.insert(buildOrder(id: 'o2'));
 
-    final pending = await dao.getByStatus(OrderStatus.pending);
-    expect(pending.length, 2);
+    final draft = await dao.getByStatus(OrderStatus.draft);
+    expect(draft.length, 2);
 
     final paid = await dao.getByStatus(OrderStatus.paid);
     expect(paid.length, 0);

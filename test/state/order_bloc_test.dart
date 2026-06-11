@@ -91,7 +91,6 @@ void main() {
       'unexpected order status hits default branch → OrderError',
       build: () {
         stubPlaceOrder();
-        // processPayment retorna pedido com status refunded — não tratado no switch
         when(() => mockProcessPayment(
           any(),
           forceOutcome: any(named: 'forceOutcome'),
